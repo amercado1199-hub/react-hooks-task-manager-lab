@@ -1,30 +1,33 @@
-import { useState } from "react";
+import { useId, useState } from "react";
+import { useTasks } from "../context/TaskContext";
 
-function TaskForm({ onAddTask }) {
-  const [title, setTitle] = useState("");
+function TaskForm() {
+const { addTask } = useTasks();
+const [taskTitle, setTaskTitle] = useState("");
+const taskInputId = useId();
 
-  function handleSubmit(e) {
-    e.preventDefault();
+function handleSubmit(e) {
+e.preventDefault();
 
-    if (!title.trim()) return;
+if (!taskTitle.trim()) return;
 
-    onAddTask(title);
-    setTitle("");
-  }
+addTask(taskTitle);
+setTaskTitle("");
+}
 
-  return (
-    <form className="task-form" onSubmit={handleSubmit}>
-      <label htmlFor="new-task">New Task</label>
-      <input
-        id="new-task"
-        type="text"
-        placeholder="Add a new task..."
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <button type="submit">Add Task</button>
-    </form>
-  );
+return (
+<form className="task-form" onSubmit={handleSubmit}>
+<label htmlFor={taskInputId}>New Task</label>
+<input
+id={taskInputId}
+type="text"
+placeholder="Add a new task..."
+value={taskTitle}
+onChange={(e) => setTaskTitle(e.target.value)}
+/>
+<button type="submit">Add Task</button>
+</form>
+);
 }
 
 export default TaskForm;
