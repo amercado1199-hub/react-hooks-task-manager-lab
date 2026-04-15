@@ -1,25 +1,45 @@
-import React, { useEffect, useContext, useState } from "react";
-import { TaskContext } from "../context/TaskContext";
+import { useState } from "react";
 import TaskForm from "./TaskForm";
-import SearchBar from "./SearchBar";
+import TaskList from "./TaskList";
+import { useTasks } from "../context/TaskContext";
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  const { tasks, addTask, toggleTaskCompletion } = useTasks();
+  const [searchText, setSearchText] = useState("");
 
-  useEffect(() => {
-    fetch('http://localhost:6001/tasks')
-    .then(r=>r.json())
-    .then(data=>setTasks(data))
-    
-  }, []);
+  const filteredTasks = tasks.filter((task) =>
+    task.title.toLowerCase().includes(searchText.toLowerCase())
+  );
+
+  function handleAddTask(newTaskTitle) {
+    addTask(newTaskTitle);
+  }
+
+  function handleToggleTask(id) {
+    toggleTaskCompletion(id);
+  }
 
   return (
-    <div>
+    <div className="app">
       <h1>Task Manager</h1>
-      <TaskForm />
-      <SearchBar />
+
+      <TaskForm onAddTask={handleAddTask} />
+
+      <div className="search-bar">
+        <label htmlFor="task-search">Search Tasks</label>
+        <input
+          id="task-search"
+          type="text"
+          placeholder="Search tasks..."
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
+      </div>
+
+      <TaskList tasks={filteredTasks} onToggleTask={toggleTaskCompletion} />
     </div>
   );
 }
 
 export default App;
+

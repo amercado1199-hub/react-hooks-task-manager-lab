@@ -25,6 +25,18 @@
             "id": 5, 
             "title": "Read a book", 
             "completed": true 
-        }
-    ]
+        },
+        {
+"tasks": [
+{
+"id": 1,
+"text": "Finish homework",
+"completed": false
+},
+{
+"id": 2,
+"text": "Study React hooks",
+"completed": true
+}
+]
 }

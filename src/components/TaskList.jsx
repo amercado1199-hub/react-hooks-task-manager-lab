@@ -1,25 +1,31 @@
-import React, { useContext,useState } from "react";
-import { TaskContext } from "../context/TaskContext";
+import { useTasks } from "../context/TaskContext";
 
-function TaskList({query}) {
-    const [tasks, setTasks] = useState([]);
-    const filteredTasks = tasks.filter(task =>
-    task.title.toLowerCase().includes(query.toLowerCase())
-  );
+function TaskList({ tasks }) {
+  const { toggleTaskCompletion } = useTasks();
 
   return (
-    <ul>
-      {filteredTasks.map((task) => (
-        <li key={task.id}>
-          <span style={{ textDecoration: task.completed ? "line-through" : "none" }}>
-            {task.title}
-          </span>
-          <button data-testid={task.id}>
-            {task.completed ? "Undo" : "Complete"}
-          </button>
-        </li>
-      ))}
-    </ul>
+    <div className="task-list">
+      <h2>Tasks</h2>
+
+      {tasks.length === 0 ? (
+        <p>No tasks found.</p>
+      ) : (
+        <ul>
+          {tasks.map((task) => (
+            <li key={task.id}>
+              <span>{task.title}</span>
+
+              <button
+                data-testid={task.id}
+                onClick={() => toggleTaskCompletion(task.id)}
+              >
+                {task.completed ? "Undo" : "Complete"}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
